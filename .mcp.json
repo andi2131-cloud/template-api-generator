@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/andi/.config/herd-lite/bin/php",
+                "/var/www/html/api-generator/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

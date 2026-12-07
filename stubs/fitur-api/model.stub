@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+{{ imports }}
+
+class {{ model }} extends {{ base_class }}
+{
+{{ traits }}    protected $table = '{{ table }}';
+
+{{ primary_key }}
+    protected $fillable = {{ fillable }};
+
+    protected $casts = {{ casts }};
+}

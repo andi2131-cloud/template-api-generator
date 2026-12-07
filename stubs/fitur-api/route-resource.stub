@@ -1,0 +1,8 @@
+{{ route_facade }}::middleware('auth:sanctum')->group(function (): void {
+    {{ route_facade }}::get('{{ route }}', [{{ controller }}::class, '{{ index }}']);
+    {{ route_facade }}::post('{{ route }}', [{{ controller }}::class, '{{ store }}']);
+    {{ route_facade }}::get('{{ item_route }}', [{{ controller }}::class, '{{ show }}']);
+    {{ route_facade }}::put('{{ item_route }}', [{{ controller }}::class, '{{ update }}']);
+    {{ route_facade }}::patch('{{ item_route }}', [{{ controller }}::class, '{{ update }}']);
+    {{ route_facade }}::delete('{{ item_route }}', [{{ controller }}::class, '{{ destroy }}']);
+});

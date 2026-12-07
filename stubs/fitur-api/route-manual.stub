@@ -1,0 +1,3 @@
+{{ route_facade }}::middleware('auth:sanctum')->group(function (): void {
+    {{ route_facade }}::{{ http_method }}('{{ uri }}', [{{ controller }}::class, '{{ method }}']);
+});

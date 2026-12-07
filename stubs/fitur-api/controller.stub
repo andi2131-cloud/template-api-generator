@@ -1,0 +1,16 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Http\Requests\{{ request }};
+use App\Http\Resources\{{ resource }};
+use App\Models\{{ model }};
+use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
+
+class {{ controller }} extends \App\Http\Controllers\Controller
+{
+    use ApiResponse;
+
+{{ methods }}
+}

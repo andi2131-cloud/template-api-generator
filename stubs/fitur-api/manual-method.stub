@@ -1,0 +1,4 @@
+    public function {{ method }}({{ signature }}): \Illuminate\Http\JsonResponse
+    {
+{{ body }}
+    }

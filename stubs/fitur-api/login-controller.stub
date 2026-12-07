@@ -1,0 +1,30 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Http\Requests\{{ request }};
+use App\Http\Resources\{{ resource }};
+use App\Models\{{ model }};
+use App\Traits\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Hash;
+
+class {{ controller }} extends \App\Http\Controllers\Controller
+{
+    use ApiResponse;
+
+    public function login({{ request }} $request): JsonResponse
+    {
+        $credentials = $request->validated();
+        $user = {{ model }}::query()->where('email', $credentials['email'])->first();
+
+        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            return $this->errorResponse('Email atau password tidak valid.', [], 401);
+        }
+
+        return $this->successResponse('Login berhasil.', [
+            'token' => $user->createToken('api-token')->plainTextToken,
+            'user' => new {{ resource }}($user),
+        ]);
+    }
+}
